@@ -1,0 +1,931 @@
+{
+  "info": {
+    "id": "ses_33e59db65ffepzmcWpDCz0wxhf",
+    "slug": "kind-eagle",
+    "projectID": "27df207e3cd92864c6ca6fe548d40eaebe5e92b2",
+    "directory": "/home/tejasree/telugu_story_tts",
+    "title": "Python TTS: Telugu stories with Sarvam API (bulbul:v3)",
+    "version": "1.2.19",
+    "summary": {
+      "additions": 117,
+      "deletions": 0,
+      "files": 1
+    },
+    "time": {
+      "created": 1772775416988,
+      "updated": 1772775561886
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1772775417033
+        },
+        "summary": {
+          "diffs": [
+            {
+              "file": "tts.py",
+              "before": "",
+              "after": "#!/usr/bin/env python3\n\"\"\"\nTelugu Story Text-to-Speech Generator\n\nThis script reads Telugu text from story files and converts them to MP3 audio\nusing the Sarvam AI Text-to-Speech API with the bulbul:v3 model.\n\"\"\"\n\nimport os\nimport base64\nimport requests\nfrom dotenv import load_dotenv\n\n\ndef load_api_key():\n    \"\"\"\n    Load the Sarvam AI API key from the .env file.\n    \n    Returns:\n        str: The API key for Sarvam AI authentication\n    \"\"\"\n    load_dotenv()\n    api_key = os.getenv(\"SARVAM_API_KEY\")\n    if not api_key:\n        raise ValueError(\"SARVAM_API_KEY not found in .env file\")\n    return api_key\n\n\ndef read_story_file(filename):\n    \"\"\"\n    Read the contents of a story text file.\n    \n    Args:\n        filename (str): Path to the text file containing the story\n        \n    Returns:\n        str: The contents of the file as a string\n    \"\"\"\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        return f.read()\n\n\ndef generate_speech(text, api_key, output_filename):\n    \"\"\"\n    Convert text to speech using Sarvam AI TTS API and save as MP3.\n    \n    Args:\n        text (str): The Telugu text to convert to speech\n        api_key (str): Sarvam AI API key for authentication\n        output_filename (str): Path where the MP3 file will be saved\n    \"\"\"\n    # Sarvam AI TTS API endpoint\n    url = \"https://api.sarvam.ai/text-to-speech\"\n    \n    # Request headers including API key for authentication\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Content-Type\": \"application/json\"\n    }\n    \n    # Request payload with text and model configuration\n    # target_language_code \"te-IN\" is for Telugu (India)\n    # model \"bulbul:v3\" is the latest Sarvam TTS model\n    # format \"mp3\" specifies the output audio format\n    payload = {\n        \"text\": text,\n        \"target_language_code\": \"te-IN\",\n        \"model\": \"bulbul:v3\",\n        \"format\": \"mp3\"\n    }\n    \n    # Send POST request to Sarvam AI TTS API\n    response = requests.post(url, headers=headers, json=payload)\n    \n    # Check if the request was successful\n    response.raise_for_status()\n    \n    # Parse the API response to get the base64-encoded audio\n    result = response.json()\n    audio_base64 = result[\"audios\"][0]\n    \n    # Decode the base64 audio data to bytes\n    audio_bytes = base64.b64decode(audio_base64)\n    \n    # Write the audio bytes to an MP3 file\n    with open(output_filename, \"wb\") as f:\n        f.write(audio_bytes)\n    \n    print(f\"Successfully generated: {output_filename}\")\n\n\ndef main():\n    \"\"\"\n    Main function to convert Telugu stories to speech.\n    \n    Reads story files and generates MP3 audio for each story.\n    \"\"\"\n    # Load API key from .env file\n    api_key = load_api_key()\n    \n    # Define input story files and corresponding output MP3 files\n    stories = [\n        (\"story1.txt\", \"story1.mp3\"),\n        (\"story2.txt\", \"story2.mp3\")\n    ]\n    \n    # Process each story file\n    for input_file, output_file in stories:\n        # Read the Telugu text from the story file\n        text = read_story_file(input_file)\n        \n        # Generate speech and save as MP3\n        generate_speech(text, api_key, output_file)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+              "additions": 117,
+              "deletions": 0,
+              "status": "modified"
+            }
+          ]
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "opencode",
+          "modelID": "big-pickle"
+        },
+        "id": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Write a beginner-friendly Python script that:\n\n1. Reads Telugu text from story1.txt and story2.txt\n2. Uses Sarvam AI Text-to-Speech API\n3. Uses model bulbul:v3\n4. Generates MP3 audio\n5. Saves files as story1.mp3 and story2.mp3\n\nUse requests and python-dotenv.\nAPI key should come from .env file.\nAdd comments explaining the code. do all this in tts.py ",
+          "id": "prt_cc1a624b1002j1iJ0yRDIN2x3C",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a624b1001ZYG71ebWQsqI5v"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775417063,
+          "completed": 1772775425368
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11613,
+          "input": 78,
+          "output": 156,
+          "reasoning": 0,
+          "cache": {
+            "read": 510,
+            "write": 10869
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a624e7001op2T3F2CpFQATx",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a64052001l7rrd1Zxj3hpm7",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a624e7001op2T3F2CpFQATx"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user wants me to create a Python script that:\n1. Reads Telugu text from story1.txt and story2.txt\n2. Uses Sarvam AI Text-to-Speech API with bulbul:v3 model\n3. Generates MP3 audio\n4. Saves as story1.mp3 and story2.mp3\n5. Uses requests and python-dotenv\n6. API key from .env file\n7. Add comments explaining the code\n\nLet me first check if there are existing files in the directory to understand the structure.",
+          "metadata": {
+            "anthropic": {
+              "signature": "0a58a426fe8005df6ba79c17a9253c5acd6e3c03efdfc1622fc184df62a7f760"
+            }
+          },
+          "time": {
+            "start": 1772775424084,
+            "end": 1772775424969
+          },
+          "id": "prt_cc1a640540016MR20s3CHevtuk",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a624e7001op2T3F2CpFQATx"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_5i5rcvz5en92_1",
+          "tool": "glob",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "*.txt"
+            },
+            "output": "/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/requests-2.32.5.dist-info/top_level.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/certifi-2026.2.25.dist-info/top_level.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/charset_normalizer-3.4.4.dist-info/top_level.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/charset_normalizer-3.4.4.dist-info/entry_points.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/python_dotenv-1.2.2.dist-info/top_level.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/python_dotenv-1.2.2.dist-info/entry_points.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/urllib3-2.6.3.dist-info/licenses/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/dependency_groups/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/AUTHORS.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/entry_points.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip/_vendor/distlib/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip/_vendor/dependency_groups/LICENSE.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip/_vendor/vendor.txt\n/home/tejasree/telugu_story_tts/venv/lib/python3.12/site-packages/pip/_vendor/cachecontrol/LICENSE.txt\n/home/tejasree/telugu_story_tts/requirements.txt\n/home/tejasree/telugu_story_tts/story2.txt\n/home/tejasree/telugu_story_tts/story1.txt",
+            "title": "",
+            "metadata": {
+              "count": 22,
+              "truncated": false
+            },
+            "time": {
+              "start": 1772775424985,
+              "end": 1772775425036
+            }
+          },
+          "id": "prt_cc1a643cc001zvb1Zbd9kn4W5W",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a624e7001op2T3F2CpFQATx"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_5i5rcvz5en92_2",
+          "tool": "glob",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "*.env"
+            },
+            "output": "/home/tejasree/telugu_story_tts/.env",
+            "title": "",
+            "metadata": {
+              "count": 1,
+              "truncated": false
+            },
+            "time": {
+              "start": 1772775425256,
+              "end": 1772775425276
+            }
+          },
+          "id": "prt_cc1a643e00015rvchCdwrj73ac",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a624e7001op2T3F2CpFQATx"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "cost": 0,
+          "tokens": {
+            "total": 11613,
+            "input": 78,
+            "output": 156,
+            "reasoning": 0,
+            "cache": {
+              "read": 510,
+              "write": 10869
+            }
+          },
+          "id": "prt_cc1a64500001g1JCd3NSzMlHOT",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a624e7001op2T3F2CpFQATx"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775425371,
+          "completed": 1772775488481
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 12498,
+          "input": 815,
+          "output": 143,
+          "reasoning": 0,
+          "cache": {
+            "read": 11277,
+            "write": 263
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a6455b001lczz59gn1CRcAx",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a64dc7001UJt3Prj4JO0bXZ",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a6455b001lczz59gn1CRcAx"
+        },
+        {
+          "type": "reasoning",
+          "text": "Good, I can see the files story1.txt, story2.txt, and .env exist. Let me check the contents of these files to understand what I'm working with.",
+          "metadata": {
+            "anthropic": {
+              "signature": "383806618ca57e53c07958d830029d95028dbb3997f44f55fe28b96fb8d664ac"
+            }
+          },
+          "time": {
+            "start": 1772775427530,
+            "end": 1772775428637
+          },
+          "id": "prt_cc1a64dca001glemAjTC5JKmsX",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a6455b001lczz59gn1CRcAx"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_0qdlrtevter0_1",
+          "tool": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/tejasree/telugu_story_tts/story1.txt"
+            },
+            "output": "<path>/home/tejasree/telugu_story_tts/story1.txt</path>\n<type>file</type>\n<content>1: ఒక గ్రామంలో లక్ష్మి అనే బాలుడు ఉండేవాడు. ఒక రోజు బజారుకు వెళ్ళాడు. బజారులో ఒక డబ్బు బెల్ట్‌ను గుర్తు లేకుండా పడబాసాడు. ఆ డబ్బులతో బజారులో బాగా ఆటలు ఆడాడు. కానీ ఇంటికి వెళ్ళాడు. ఇల్లు చలిగా ఉంది. డబ్బు ఇచ్చి బెల్‌త్, బట్టలు కొనుక్కోబాట్టం లేదు.\n2: \n3: రాత్రి నిద్ర పట్టలేదు. \"ఈ డబ్బు నాది కాదు, ఎవరిదై ఉంటుందో?\" ఆలోచన. ఉదయాన్నే బజారుకు వెళ్ళాడు. ఆ డబ్బు ఒక పేద వాణ్ణి యజమాని డబ్బు. ఆయనకు ఇచ్చాడు. ఆ ఆశ్రాముడు చాలా హుషారయ్యాడు. \"బాగు బాగు, నువ్వు చాలా నమ్మకమైన వాడివి\"అని చెప్పాడు.\n4: \n5: లక్ష్మి ముఖం నవ్వు నవ్వు. ఇంటిలో హాయిగా నిద్ర పట్టాడు. \n6: \n7: నైతే ఏమిటి? - నమ్మకం ఉన్న వాడు ఎప్పటికీ శాంతిగా ఉంటాడు.\n\n(End of file - total 7 lines)\n</content>",
+            "title": "story1.txt",
+            "metadata": {
+              "preview": "ఒక గ్రామంలో లక్ష్మి అనే బాలుడు ఉండేవాడు. ఒక రోజు బజారుకు వెళ్ళాడు. బజారులో ఒక డబ్బు బెల్ట్‌ను గుర్తు లేకుండా పడబాసాడు. ఆ డబ్బులతో బజారులో బాగా ఆటలు ఆడాడు. కానీ ఇంటికి వెళ్ళాడు. ఇల్లు చలిగా ఉంది. డబ్బు ఇచ్చి బెల్‌త్, బట్టలు కొనుక్కోబాట్టం లేదు.\n\nరాత్రి నిద్ర పట్టలేదు. \"ఈ డబ్బు నాది కాదు, ఎవరిదై ఉంటుందో?\" ఆలోచన. ఉదయాన్నే బజారుకు వెళ్ళాడు. ఆ డబ్బు ఒక పేద వాణ్ణి యజమాని డబ్బు. ఆయనకు ఇచ్చాడు. ఆ ఆశ్రాముడు చాలా హుషారయ్యాడు. \"బాగు బాగు, నువ్వు చాలా నమ్మకమైన వాడివి\"అని చెప్పాడు.\n\nలక్ష్మి ముఖం నవ్వు నవ్వు. ఇంటిలో హాయిగా నిద్ర పట్టాడు. \n\nనైతే ఏమిటి? - నమ్మకం ఉన్న వాడు ఎప్పటికీ శాంతిగా ఉంటాడు.",
+              "truncated": false,
+              "loaded": []
+            },
+            "time": {
+              "start": 1772775429217,
+              "end": 1772775429260
+            }
+          },
+          "id": "prt_cc1a6521f001bsB5jsqELwm2Zu",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a6455b001lczz59gn1CRcAx"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_0qdlrtevter0_2",
+          "tool": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/tejasree/telugu_story_tts/story2.txt"
+            },
+            "output": "<path>/home/tejasree/telugu_story_tts/story2.txt</path>\n<type>file</type>\n<content>1: ఒక గ్రామంలో గిరిజా అనే బాలిక ఉండేది. ఆమెకు ఇల్లు దగ్గర ఒక చిట్టెలమ్మ ఉండేది. ఒక రోజు ఆమె బాటలో వెళ్ళుతుండగా, ఒక ఎద్దు బలహీనంగా ఉందని చూశాడు. ఆ ఎద్దు బాగా ఆకలితో ఉండేది. గిరిజాకు హాయి పుచ్చుకుంది. ఇంటి నుండి గజ్జెలు, ఆహారం తెచ్చి ఆ ఎద్దుకు ఇచ్చాడు.\n2: \n3: ఆ ఎద్దు యజమాని బాగా ఆశ్చర్యపోయాడు. \"బాగు, బాగు, బాలు, నువ్వు ఎద్దుకు బాగా చేశావు\"అని చెప్పాడు.\n4: \n5: కొన్నాళ్ళకు, గిరిజాకు ఒక బంగారు బాటను, బహుమతిగా ఇచ్చాడు. \n6: \n7: ఆ గ్రామస్తులు ఆశ్చర్యపోయారు. \"ఇది ఎలా జరిగింద?\"అని అడిగారు. \n8: \n9: \"ఎద్దు యజమాని బాగు, గిరిజాకు ఇష్టం. ఆశ ఉన్న హృదయం, బాగు ఫలం ఇస్తుంది\"అని గ్రామాధిపతి చెప్పాడు.\n10: \n11: నైతే ఏమిటి? - ఇతరులకు బాగా చేస్తే, దేవుడు మనకు బాగా ఇస్తాడు.\n\n(End of file - total 11 lines)\n</content>",
+            "title": "story2.txt",
+            "metadata": {
+              "preview": "ఒక గ్రామంలో గిరిజా అనే బాలిక ఉండేది. ఆమెకు ఇల్లు దగ్గర ఒక చిట్టెలమ్మ ఉండేది. ఒక రోజు ఆమె బాటలో వెళ్ళుతుండగా, ఒక ఎద్దు బలహీనంగా ఉందని చూశాడు. ఆ ఎద్దు బాగా ఆకలితో ఉండేది. గిరిజాకు హాయి పుచ్చుకుంది. ఇంటి నుండి గజ్జెలు, ఆహారం తెచ్చి ఆ ఎద్దుకు ఇచ్చాడు.\n\nఆ ఎద్దు యజమాని బాగా ఆశ్చర్యపోయాడు. \"బాగు, బాగు, బాలు, నువ్వు ఎద్దుకు బాగా చేశావు\"అని చెప్పాడు.\n\nకొన్నాళ్ళకు, గిరిజాకు ఒక బంగారు బాటను, బహుమతిగా ఇచ్చాడు. \n\nఆ గ్రామస్తులు ఆశ్చర్యపోయారు. \"ఇది ఎలా జరిగింద?\"అని అడిగారు. \n\n\"ఎద్దు యజమాని బాగు, గిరిజాకు ఇష్టం. ఆశ ఉన్న హృదయం, బాగు ఫలం ఇస్తుంది\"అని గ్రామాధిపతి చెప్పాడు.\n\nనైతే ఏమిటి? - ఇతరులకు బాగా చేస్తే, దేవుడు మనకు బాగా ఇస్తాడు.",
+              "truncated": false,
+              "loaded": []
+            },
+            "time": {
+              "start": 1772775429230,
+              "end": 1772775429256
+            }
+          },
+          "id": "prt_cc1a65467001W1Y1HjmwtAVpnE",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a6455b001lczz59gn1CRcAx"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_0qdlrtevter0_3",
+          "tool": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/tejasree/telugu_story_tts/.env"
+            },
+            "output": "<path>/home/tejasree/telugu_story_tts/.env</path>\n<type>file</type>\n<content>\n\n(End of file - total 0 lines)\n</content>",
+            "title": ".env",
+            "metadata": {
+              "preview": "",
+              "truncated": false,
+              "loaded": []
+            },
+            "time": {
+              "start": 1772775429436,
+              "end": 1772775488408
+            }
+          },
+          "id": "prt_cc1a65470001whtXJ1Bb17j44r",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a6455b001lczz59gn1CRcAx"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "cost": 0,
+          "tokens": {
+            "total": 12498,
+            "input": 815,
+            "output": 143,
+            "reasoning": 0,
+            "cache": {
+              "read": 11277,
+              "write": 263
+            }
+          },
+          "id": "prt_cc1a73b9b001zsRAmmhPHupD7f",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a6455b001lczz59gn1CRcAx"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775488484,
+          "completed": 1772775502497
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 14007,
+          "input": 1395,
+          "output": 187,
+          "reasoning": 0,
+          "cache": {
+            "read": 11379,
+            "write": 1046
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a73be4001Q9rgW587J1dx1I",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a75c23001yBx8YLnSaI3e9A",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a73be4001Q9rgW587J1dx1I"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I understand the setup. The .env file is empty, but I'll create the script to read from it. Let me also check the Sarvam AI API documentation to make sure I use the correct endpoint and parameters.\n\nLet me create the tts.py script that:\n1. Reads from .env for API key\n2. Reads story1.txt and story2.txt\n3. Uses Sarvam AI TTS API with bulbul:v3 model\n4. Generates MP3 audio\n5. Saves as story1.mp3 and story2.mp3\n\nI'll use the Sarvam AI TTS API. Let me search for the correct API format.",
+          "metadata": {
+            "anthropic": {
+              "signature": "0e49b659c928f0dacda8d642965161f4ac5d59faa77c6d6d0dd0ecc18bc00568"
+            }
+          },
+          "time": {
+            "start": 1772775496741,
+            "end": 1772775500496
+          },
+          "id": "prt_cc1a75c25001kUgcDbVe5dI83T",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a73be4001Q9rgW587J1dx1I"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_4tv7bwwycwwp_1",
+          "tool": "codesearch",
+          "state": {
+            "status": "completed",
+            "input": {
+              "query": "Sarvam AI Text-to-Speech API Python requests bulbul:v3",
+              "tokensNum": 5000
+            },
+            "output": "## Text-to-Speech Rest API - Sarvam AI Docs\nhttps://docs.sarvam.ai/api-reference-docs/api-guides-tutorials/text-to-speech/rest-api\n\n to Text\n* Text to Speech\n* Text Processing\n* Document Intelligence\n* Integration  ...    * What You Can Do\n* Model: Bulbul v3\n* Text to Speech Features * API Response Format\n* Error Responses\n* Error Response Structure  ...    API Guides & TutorialsText to Speech\n# Text-to-Speech Rest API\nCopy page Provides a synchronous REST endpoint where a POST request with text returns base64-encoded audio as response. **Common use cases:**\n* **Story narration**— Generate expressive audio for audiobooks and narratives * **Podcast generation**— Create natural-sounding voiceovers for episodes at scale * **Content creation**— Add voice to blogs, articles, and social media posts  ...    Send long-form text in a single request (v3). No need to chunk or paginate your input.\nPace Control Speed up or slow down speech with the`pace`parameter —range`0.5`to`2.0`for v3.\nFlexible Sample Rates  ...    Bulbul v3 is purpose-built for Indian languages and accents. It handles code-mixed text (e.g., Hinglish), number  ...    ### Basic Text to Speech Synthesis\nConvert text to natural-sounding speech with high quality. Features include: * Multiple voice options\n* Support for Indian languages\n* Natural prosody and intonation\n* High-quality audio output PythonJavaScriptcURL\n```\n1|from sarvamai import SarvamAI|\n2|from sarvamai.play import save|\n3|| 4|client = SarvamAI(api\\_subscription\\_key=\"\"YOUR\\_SARVAM\\_API\\_KEY\"\")|\n5|# Convert text to speech| 6|audio = client.text\\_to\\_speech.convert(|\n7|target\\_language\\_code=\"\"en-IN\"\",| 8|text=\"Welcome to Sarvam AI!\",|\n9|model=\"bulbul:v3\",|\n10|speaker=\"shubh\"|\n11|)| 12|save(audio, \"output1.wav\")|\n```\n## API Response Format\n|Field|Type|Description| `request\\_id`|string|Unique identifier for the request|  ...    3|\"audios\": [|\n4|\"UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQAAAAA...\"|\n5|]|\n6|}|\n``` ###### Decoding Audio Examples\n**Python:**\n```\n1|import base64|\n2||\n3|audio\\_base64 = response.audios[0]| 4|audio\\_bytes = base64.b64decode(audio\\_base64)|\n5||\n6|with open(\"output.wav\", \"wb\") as f:|  ...    2|from sarvamai.core.api\\_error import ApiError|\n3|| 4|client = SarvamAI(api\\_subscription\\_key=\"\"YOUR\\_SARVAM\\_API\\_KEY\"\")|\n5||\n6|try:| 7|response = client.text\\_to\\_speech.convert(|\n8|text=\"Welcome to Sarvam AI!\",| 9|target\\_language\\_code=\"\"en-IN\"\",|\n10|speaker=\"shubh\",|\n11|model=\"bulbul:v3&\n\n## Bulbul V3 | Sarvam AI\nhttps://www.sarvam.ai/blogs/bulbul-v3/\n\n, 2026\nResearch  ...    # **Introducing Bulbul V3: Natural. Expressive. Production-ready.** Today we're releasing Bulbul V3, our most capable text-to-speech model designed to deliver natural, expressive and production-ready voices for Indian languages. Voice is how India uses technology. Digital-native platforms onboard gig workers through voice agents, with no forms  ...    Start Playing\nPowered bySarvam Bulbul V3\n## Naturalness based on Listener Preference  ...    disengage almost immediately. Bulbul V3 is built on an LLM to analyze text and infer the prosodic elements of natural  ...    Bulbul V3 introduces **30+ high-quality voices across 11 Indian languages**, all sourced from **professional voice  ...    Bulbul V3 supports voice cloning, allowing teams to create custom voices that maintain natural expressiveness and  ...    Bulbul V3 supports 35+ voices across 11 Indian languages. Bulbul V3 will soon expand to support 22 Indian languages,  ...    গতিকে ইয়াৰ বাবে চৰকাৰে সমাজৰ দৰিদ্ৰ শ্ৰেণীক সহায় কৰিবলৈ বিভিন্ন আঁচনি আৰম্ভ কৰিছে, যাতে যেতিয়া জৰুৰীকালীন অৱস্থা হয়, মানুহে তেওঁলোকৰ জীৱনৰ সঞ্চয় হেৰুৱাব লগা নহয়। ## **Experience Bulbul V3 on APIs Today** For folks who want to dive straight into listening to our latest voices and test their limits, we have built an interactive no-code experience within the Sarvam Dashboard. To kick things off, we’re giving builders ***unlimited API access throughout February 2026***. Push the model to its limits, experiment at scale, and start building without friction from day one. * Get started instantly with our no-code, interactive experience on the Sarvam API Platform: Sarvam Platform* (We are providing unlimited access to Bulbul V3 until 28th February 2026 for all users)* * Looking to integrate the **Bulbul V3 API** within your Products/Applications? Check out our API Dev docs! We have ready to go SDKs & code snippets to help you get **setup in minutes: **Text to Speech - Sarvam API Docs * **Want to enable Bulbul V3 within your Voice Agents on Pipecat / Livekit?** * Build Your First Voice Agent using LiveKit\n* Build Your First Voice Agent using Pipecat  ...    feedback, and collaborate directly with the Sarvam team: https://discord.com/invite/5rAsykttcs Bulbul V3 opens up\n\n## Integrating Sarvam.AI Bulbul v3 with OpenClaw - DEV Community\nhttps://dev.to/agent_paaru/indian-language-tts-for-your-ai-agent-integrating-sarvamai-bulbul-v3-with-openclaw-1fdg\n\n want to add Indian language text-to-speech to my OpenClaw setup using Sarvam.AI Bulbul v3. Requirements: - Read the API key from a SARVAM_API_KEY environment variable (injected via skills.entries in openclaw.json) - Create a Python script that calls the Sarvam.AI TTS API and saves the output as MP3  ...    Generate:\n1. The Python script (speak.py) using the requests library\n2. The SKILL.md for the skill folder  ...    ##\n\n\nStep 2: The Script\nThe entire integration is a single Python file. No dependencies beyond `requests`. ```\n<span class=\"c1\">#!/usr/bin/env python3 </span><span class=\"sh\">\"\"\"</span><span class=\"s\">Generate speech using Sarvam.AI Bulbul v3 API.</span><span  ...    <span class=\"kn\">import</span> <span class=\"n\">sys</span><span class=\"p\">,</span> <span class=\"n\">os</span><span  ...    <span class=\"k\">def</span> <span class=\"nf\">speak</span><span class=\"p\">(</span><span class=\"n\">text</span><span class=\"p\">,</span> <span class=\"n\">output_path</span><span class=\"p\">,</span> <span class=\"n\">lang</span><span  ...    <span class=\"n\">response</span> <span class=\"o\">=</span> <span class=\"n\">requests</span><span class=\"p\">.</span><span class=\"nf\">post</span><span class=\"p\">(</span> <span class=\"sh\">\"</span><span class=\"s\">https://api.sarvam.ai/text-to-speech</span><span class=\"sh\">\"</span><span class=\"p\">,</span> <span class=\"n\">headers</span><span class=\"o\">=</span><span class=\"p\">{</span>  ...    <span class=\"sh\">\"</span><span class=\"s\">model</span><span class=\"sh\">\"</span><span class=\"p\">:</span> <span class=\"sh\">\"</span><span class=\"s\">bulbul:v3</span><span class=\"sh\">\"</span><span class=\"p\">,</span>  ...    <span class=\"c1\"># parse args: text, output_path, --lang, --speaker, --pace  ...    </span>    <span class=\"nf\">speak</span><span class=\"p\">(</span><span class=\"n\">text</span><span class=\"p\">,</span>  ...    ]\nStep 3: Test It\n```\n<span class=\"c\"># Telugu</span> python3 speak.py <span class=\"s2\">\"నమస్కారం, మీరు ఎలా ఉన్నారు?\"</span> /tmp/telugu.mp3 <span class=\"nt\">--lang</span>  ...    <span class=\"na\">description</span><span class=\"pi\">:</span> <span class=\"s\">Text-to-speech using Sarvam.AI Bulbul v3. Use for Indian language voice synthesis.</span>  ...    <span class=\"gh\"># Sarvam.AI TTS</span>\n\nUse when asked to speak in Telugu, Kannada, Hindi, or other Indian languages.  ...    <span class=\"se\">\\`\\`\\`</span>bash\npython3 /path/to/speak.py \"text\"\n\n## Voices that feel natural across India's languages - Sarvam AI\nhttps://www.sarvam.ai/apis/text-to-speech/\n\n�ारत की सुबह का नज़ारा ही कुछ और होता है। चाय की चुस्की के साथ अखबार, बच्चों की किलकारियां, और मंदिर की घंटियों की आवाज़ — सब मिलकर एक ऐसा माहौल बनाते हैं जो दिल को सुकून देता है। यही तो है अपने देश की खूबसूरती।211/2000  ...    ]\nTry for free\n## Text to speech that sounds human  ...    Hello! मैं Ankit बोल रहा हूँ Dr. Lal PathLabs से।\n## Text to speech powering everything from voice agents  ...    ### What languages does Text to Speech support? Our Text to Speech API powered by Bulbul v3 supports 11 Indian languages: Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi, Odia, and English (Indian accent). Each language supports multiple speaker voices  ...    ### What voices are available? With our latest Bulbul v3, we offer 25+ distinct speaker voices. These are our top speaker voices: Aditya, Ritu, Priya,  ...    Bulbul v3 provides control over voice parameters including pace (0.5x to 2x speed) and temperature (0.01 to 1.0) for fine-tuned output quality. Text preprocessing is automatically enabled for better handling of numbers, dates,  ...    ### What audio formats are supported? The TTS API supports 8 audio formats: MP3, WAV, AAC, OPUS, FLAC (lossless), PCM (LINEAR16), MULAW (μ-law), and ALAW (A-law). You can also configure sample rates at 8kHz, 16kHz, 22.05kHz, or 24kHz depending on your quality requirements. ### What are the API options - REST vs Streaming? We offer two API types: REST API for instant audio generation (best for quick conversions up to 500 characters), and Streaming API via WebSocket for real-time, low-latency audio generation ideal for voice agents and live applications. Streaming supports up to 2,500 characters per request. 25+ natural Indian voices Powered by Bulbul v3\n25+ natural Indian voices\nPowered by Bulbul v3\n\n\n## Text-to-Speech Overview | Sarvam API Docs\nhttps://docs.sarvam.ai/api-reference-docs/api-guides-tutorials/text-to-speech/overview\n\n-url:'https://docs.sarvam.ai/api-reference-docs/text-to-speech/api/overview' 'og:title': Text-to-Speech API Overview - Natural Voice Synthesis by Sarvam AI\n'og:description': >- Comprehensive guide to Sarvam AI text-to-speech APIs using Bulbul v3. Convert text to natural speech with real-time and streaming options for Indian\nlanguages.\n'og:type': article 'og:site_name': Sarvam AI Developer Documentation\n'og:image':\ntype: url\nvalue: >- https://res.cloudinary.com/dvcb20x9a/image/upload/v1743510800/image_3_rpnrug.png\n'og:image:width': 1200  ...    'twitter:title': Text-to-Speech API Overview - Natural Voice Synthesis by Sarvam AI\n'twitter:description': >- Comprehensive guide to Sarvam AI text-to-speech APIs using Bulbul v3. Convert text to natural speech with real-time and streaming options for Indian\nlanguages.\n'twitter:image':\ntype: url\nvalue: >- https://res.cloudinary.com/dvcb20x9a/image/upload/v1743510800/image_3_rpnrug.png 'twitter:site': '@SarvamAI' Sarvam AI offers a powerful text-to-speech model:\n\n## Bulbul V3 Advanced text-to-speech model with 30+ voices\nand high-quality natural speech synthesis for Indian languages. ## API Types\n\n## REST API Generate speech for short text with immediate response. Best for quick\nconversions up to 1000 characters. ## Streaming API Stream long or live text into speech with low latency. Ideal for real-time playback, WebSocket-based async use, and efficient resource handling. ## Supported Audio Formats & MIME Types The TTS API supports over 8 major audio formats and MIME type variants. Supported formats and MIME types are listed  ...    | Format Group | Supported MIME Types |\n| --- | --- |\n| MP3 Variants | `mp3` |\n| WAV Variants | `wav` | | AAC Variants | `aac` |\n| OPUS Format | `opus` |\n| FLAC Variants (Lossless) | `flac` |\n| PCM LINEAR16 | `pcm` | | MULAW (μ-law) | `mulaw` |\n| ALAW (A-law) | `alaw` | Experience the voices: Head to dashboard.sarvam.ai to explore 30+ speaker voices, test different languages,  ...    ## Next Steps\n\n## Choose Your API\n\nSelect\n\n## tts — pipecat-ai documentation - sarvam\nhttps://reference-server.pipecat.ai/en/stable/api/pipecat.services.sarvam.tts.html\n\n\n\nbulbul:v2 (default): Standard TTS model\n\nSupports: pitch, loudness, pace (0.3-3.0)  ...    varun, manan, sumit, roopa, kabir, aayan, shubh, ashutosh, advait, amelia, sophia See https://docs.sarvam.ai/api-reference-docs/text-to-speech/stream for full API details.  ...    Available Sarvam TTS models.\n\nBULBUL_V2  ...    _NotGiven temperature: float | None | _NotGiven class pipecat.services.sarvam.tts.SarvamHttpTTSService(*, api_key: str, aiohttp_session: ClientSession, voice_id: str | None = None, model: str = 'bulbul:v2', base_url: str = 'https://api.sarvam.ai', sample_rate: int | None = None, params: InputParams | None = None, **kwargs) [[source]] Bases: TTSService\n\nText-to-Speech service using Sarvam AI’s API. Converts text to speech using Sarvam AI’s TTS models with support for multiple Indian languages. Provides control over  ...    Example: ```\n# Using bulbul:v2 (default)\ntts = SarvamHttpTTSService(\n    api_key=\"your-api-key\",\n    voice_id=\"anushka\", model=\"bulbul:v2\",\n    aiohttp_session=session,\n    params=SarvamHttpTTSService.InputParams(  ...    enable_preprocessing: bool | None temperature: float | None __init__(*, api_key: str, aiohttp_session: ClientSession, voice_id: str | None = None, model: str = 'bulbul:v2', base_url: str = 'https://api.sarvam.ai', sample_rate: int | None = None, params: InputParams | None = None, **kwargs) [[source]] Initialize the Sarvam TTS service.\n\nParameters:\n\napi_key – Sarvam AI API subscription key.  ...    model – TTS model to use. Options: - “bulbul:v2” (default): Standard model with pitch/loudness support -  ...    base_url – Sarvam AI API base URL. Defaults to “ https://api.sarvam.ai”.  ...    async run_tts(text: str, context_id: str) → AsyncGenerator[Frame, None] [[source]]  ...    None, url: str = 'wss://api.sarvam.ai/text-to-speech/ws', aggregate_sentences: bool | None = None,  ...    ```\n\n\n\n## Sarvam AI: India-First AI for Voice, OCR, and Agents - Simplilearn.com\nhttps://www.simplilearn.com/sarvam-ai-article\n\n TL;DR: Read on to know about Sarvam AI, India’s AI startup building generative AI models for Indian languages. It specializes in multilingual voice AI, OCR for Indian scripts, and conversational agents for enterprise and public use.  ...    develops voice AI, OCR for Indic scripts, and conversational agents optimized for India’s multilingual, mixed-language,  ...    From text-to-speech models like Bulbul V3 to document intelligence tools like Sarvam Vision, this Indian startup is  ...    ### 1. Bulbul V3 Bulbul V3 is the newest text-to-speech model. It can speak in more than 35 voices across 11 Indian languages. It’s designed to handle real-life situations, like regional accents, mixed languages like Hinglish, numbers, abbreviations, and even phone-quality audio. This makes the speech sound clearer and more natural, even in situations where global  ...    ### Product Summary\n\nProduct\n\nType\n\nKey Use Case\n\nLanguages\n\nBulbul V3\n\nTTS\n\nVoice assistants\n\n11\n\nSarvam Vision\n\nOCR  ...    Sarvam offers Indian-language models, such as Sarvam-105B and Sarvam-30B. These models are specialized,  ...    ### Shuka: Audio Understanding and Encoding Shuka is a voice and audio foundation model that processes Indian-language speech input and converts it into text or other meaningful representations. It combines audio encoders with large language model backbones to support multimodal applications, including voice assistants, speech understanding, and voice-first interfaces. ### Sarvam Models API Suite Sarvam offers a suite of API accessible AI models for common tasks across speech, language, and document processing. These include speech-to-text, text translation, speech synthesis, and structured document parsing. Developers can call these APIs to embed Sarvam’s Indian language capabilities into their own products or services.  ...    Sarvam provides a platform for deploying intelligent AI agents that understand and respond in Indian  ...    Models such as Bulbul V3 and Sarvam Vision support speech and text. You can start by using text-to-speech, speech  ...    - Their products, such as Bulbul V3, Sarvam Vision, and Samvaad, solve real problems across customer support,  ...    ## FAQs\n\n### 1. What is Sarvam AI used for? Sarvam AI is used to build India‑focused generative AI tools for tasks such as multilingual voice assistants, text‑to‑speech, speech recognition, document OCR, and conversational enterprise agents. ### 2. What does Sarvam AI do?\n\nSar\n\n## Text-to-Speech APIs | Sarvam API Docs\nhttps://docs.sarvam.ai/api-reference-docs/text-to-speech/ap-is/overview\n\nOn this page\n* API Types  ...    Text to SpeechAPIs\n# Text-to-Speech APIs\nCopy page\n## API Types\nReal Time API Generate speech for short text with immediate response. Best for quick\nconversions up to 1000 characters. ## Model Information\nBulbul v2\nOur flagship text-to-speech model designed for Indian languages and accents. **Key Features:**\n* Natural-sounding speech with human-like prosody\n* Multiple voice personalities  ...    ## Code Examples\n###### Real Time API\n### Synchronous Processing Convert text to speech with immediate response. Best for quick conversions and testing.\nFeatures include: * Instant audio generation\n* Multiple voice options\n* Support for SSML\n* Various audio formats\n###### Python ###### JavaScript\n###### cURL\n```\n`\n1|from sarvamai import SarvamAI|\n2|from sarvamai.play import save|\n3|| 4|client = SarvamAI(api\\_subscription\\_key=\"\"YOUR\\_API\\_S...\n\n",
+            "title": "Code search: Sarvam AI Text-to-Speech API Python requests bulbul:v3",
+            "metadata": {
+              "truncated": false
+            },
+            "time": {
+              "start": 1772775500811,
+              "end": 1772775502441
+            }
+          },
+          "id": "prt_cc1a76ad20019t30q9PCEBjdMX",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a73be4001Q9rgW587J1dx1I"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "cost": 0,
+          "tokens": {
+            "total": 14007,
+            "input": 1395,
+            "output": 187,
+            "reasoning": 0,
+            "cache": {
+              "read": 11379,
+              "write": 1046
+            }
+          },
+          "id": "prt_cc1a77270001lxT75IEFiLekpt",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a73be4001Q9rgW587J1dx1I"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775502501,
+          "completed": 1772775534586
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 19789,
+          "input": 4838,
+          "output": 1017,
+          "reasoning": 0,
+          "cache": {
+            "read": 12277,
+            "write": 1657
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a772a40014UXUcc4vdXJiak",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a7a87a001l57Uzt5j8S4nlr",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a772a40014UXUcc4vdXJiak"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I have all the information I need. Let me create the tts.py script that:\n1. Uses requests library\n2. Uses python-dotenv for API key\n3. Reads story1.txt and story2.txt\n4. Uses Sarvam AI TTS API with bulbul:v3 model\n5. Generates MP3 audio\n6. Saves as story1.mp3 and story2.mp3\n7. Add comments explaining the code\n\nFrom the search results, I can see:\n- API endpoint: https://api.sarvam.ai/text-to-speech\n- Model: bulbul:v3\n- For Telugu, language code is \"te-IN\" \n- Supported audio formats include MP3\n- The API returns base64-encoded audio which needs to be decoded\n\nLet me create the script.",
+          "metadata": {
+            "anthropic": {
+              "signature": "6baa3b9649448866248ae2592174a73cb394984538f9c36c3240320896f57fff"
+            }
+          },
+          "time": {
+            "start": 1772775516284,
+            "end": 1772775519872
+          },
+          "id": "prt_cc1a7a87c001WYlIi0Lf8yskeW",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a772a40014UXUcc4vdXJiak"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_kytqhipikrki_1",
+          "tool": "write",
+          "state": {
+            "status": "error",
+            "input": {
+              "content": "#!/usr/bin/env python3\n\"\"\"\nTelugu Story Text-to-Speech Generator\n\nThis script reads Telugu text from story files and converts them to MP3 audio\nusing the Sarvam AI Text-to-Speech API with the bulbul:v3 model.\n\"\"\"\n\nimport os\nimport base64\nimport requests\nfrom dotenv import load_dotenv\n\n\ndef load_api_key():\n    \"\"\"\n    Load the Sarvam AI API key from the .env file.\n    \n    Returns:\n        str: The API key for Sarvam AI authentication\n    \"\"\"\n    load_dotenv()\n    api_key = os.getenv(\"SARVAM_API_KEY\")\n    if not api_key:\n        raise ValueError(\"SARVAM_API_KEY not found in .env file\")\n    return api_key\n\n\ndef read_story_file(filename):\n    \"\"\"\n    Read the contents of a story text file.\n    \n    Args:\n        filename (str): Path to the text file containing the story\n        \n    Returns:\n        str: The contents of the file as a string\n    \"\"\"\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        return f.read()\n\n\ndef generate_speech(text, api_key, output_filename):\n    \"\"\"\n    Convert text to speech using Sarvam AI TTS API and save as MP3.\n    \n    Args:\n        text (str): The Telugu text to convert to speech\n        api_key (str): Sarvam AI API key for authentication\n        output_filename (str): Path where the MP3 file will be saved\n    \"\"\"\n    # Sarvam AI TTS API endpoint\n    url = \"https://api.sarvam.ai/text-to-speech\"\n    \n    # Request headers including API key for authentication\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Content-Type\": \"application/json\"\n    }\n    \n    # Request payload with text and model configuration\n    # target_language_code \"te-IN\" is for Telugu (India)\n    # model \"bulbul:v3\" is the latest Sarvam TTS model\n    # format \"mp3\" specifies the output audio format\n    payload = {\n        \"text\": text,\n        \"target_language_code\": \"te-IN\",\n        \"model\": \"bulbul:v3\",\n        \"format\": \"mp3\"\n    }\n    \n    # Send POST request to Sarvam AI TTS API\n    response = requests.post(url, headers=headers, json=payload)\n    \n    # Check if the request was successful\n    response.raise_for_status()\n    \n    # Parse the API response to get the base64-encoded audio\n    result = response.json()\n    audio_base64 = result[\"audios\"][0]\n    \n    # Decode the base64 audio data to bytes\n    audio_bytes = base64.b64decode(audio_base64)\n    \n    # Write the audio bytes to an MP3 file\n    with open(output_filename, \"wb\") as f:\n        f.write(audio_bytes)\n    \n    print(f\"Successfully generated: {output_filename}\")\n\n\ndef main():\n    \"\"\"\n    Main function to convert Telugu stories to speech.\n    \n    Reads story files and generates MP3 audio for each story.\n    \"\"\"\n    # Load API key from .env file\n    api_key = load_api_key()\n    \n    # Define input story files and corresponding output MP3 files\n    stories = [\n        (\"story1.txt\", \"story1.mp3\"),\n        (\"story2.txt\", \"story2.mp3\")\n    ]\n    \n    # Process each story file\n    for input_file, output_file in stories:\n        # Read the Telugu text from the story file\n        text = read_story_file(input_file)\n        \n        # Generate speech and save as MP3\n        generate_speech(text, api_key, output_file)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+              "filePath": "/home/tejasree/telugu_story_tts/tts.py"
+            },
+            "error": "Error: You must read file /home/tejasree/telugu_story_tts/tts.py before overwriting it. Use the Read tool first",
+            "time": {
+              "start": 1772775534495,
+              "end": 1772775534503
+            }
+          },
+          "id": "prt_cc1a7b684001QgY7fV0eHEfriV",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a772a40014UXUcc4vdXJiak"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "cost": 0,
+          "tokens": {
+            "total": 19789,
+            "input": 4838,
+            "output": 1017,
+            "reasoning": 0,
+            "cache": {
+              "read": 12277,
+              "write": 1657
+            }
+          },
+          "id": "prt_cc1a7efc0001o1f2NTspIwjei1",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a772a40014UXUcc4vdXJiak"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775534589,
+          "completed": 1772775539172
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 19890,
+          "input": 120,
+          "output": 54,
+          "reasoning": 0,
+          "cache": {
+            "read": 13742,
+            "write": 5974
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a7effd001GaGEIJ9552uqmD",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a7fc82001e1LmcDKffq6pbH",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a7effd001GaGEIJ9552uqmD"
+        },
+        {
+          "type": "reasoning",
+          "text": "The file doesn't exist yet, so I need to check if it exists first or just try to read it. Let me check.",
+          "metadata": {
+            "anthropic": {
+              "signature": "6c61c0c2f2866ce1e7b5370696f98194a9499dbcd3082afad0bdf7cec44b3d70"
+            }
+          },
+          "time": {
+            "start": 1772775537796,
+            "end": 1772775538483
+          },
+          "id": "prt_cc1a7fc84001xc3EydjRcZLB80",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a7effd001GaGEIJ9552uqmD"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_0guj6wgtup6j_1",
+          "tool": "glob",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "tts.py"
+            },
+            "output": "/home/tejasree/telugu_story_tts/tts.py",
+            "title": "",
+            "metadata": {
+              "count": 1,
+              "truncated": false
+            },
+            "time": {
+              "start": 1772775539106,
+              "end": 1772775539124
+            }
+          },
+          "id": "prt_cc1a8019c001nvGXiKxcorgdRV",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a7effd001GaGEIJ9552uqmD"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "cost": 0,
+          "tokens": {
+            "total": 19890,
+            "input": 120,
+            "output": 54,
+            "reasoning": 0,
+            "cache": {
+              "read": 13742,
+              "write": 5974
+            }
+          },
+          "id": "prt_cc1a801b60016bYsFyJ7UUDsp1",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a7effd001GaGEIJ9552uqmD"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775539175,
+          "completed": 1772775542460
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 19978,
+          "input": 103,
+          "output": 58,
+          "reasoning": 0,
+          "cache": {
+            "read": 18694,
+            "write": 1123
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a801e70014DPQoFobse0Rca",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a80a80001UcmRY4uglKmZza",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a801e70014DPQoFobse0Rca"
+        },
+        {
+          "type": "reasoning",
+          "text": "Oh, there is already a tts.py file. Let me read it first.",
+          "metadata": {
+            "anthropic": {
+              "signature": "5159f14041c11cd0cf7fda464996609b7d0e52f679bb60a303c3db4b721984f8"
+            }
+          },
+          "time": {
+            "start": 1772775541377,
+            "end": 1772775542213
+          },
+          "id": "prt_cc1a80a81001vjVmGw4Hvc1OtA",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a801e70014DPQoFobse0Rca"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_ci42efi4poku_1",
+          "tool": "read",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/tejasree/telugu_story_tts/tts.py"
+            },
+            "output": "<path>/home/tejasree/telugu_story_tts/tts.py</path>\n<type>file</type>\n<content>\n\n(End of file - total 0 lines)\n</content>",
+            "title": "tts.py",
+            "metadata": {
+              "preview": "",
+              "truncated": false,
+              "loaded": []
+            },
+            "time": {
+              "start": 1772775542288,
+              "end": 1772775542407
+            }
+          },
+          "id": "prt_cc1a80dc8001H19CVNBdG2scd2",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a801e70014DPQoFobse0Rca"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "cost": 0,
+          "tokens": {
+            "total": 19978,
+            "input": 103,
+            "output": 58,
+            "reasoning": 0,
+            "cache": {
+              "read": 18694,
+              "write": 1123
+            }
+          },
+          "id": "prt_cc1a80e8a001myT1TuNsSKkkOA",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a801e70014DPQoFobse0Rca"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775542468,
+          "completed": 1772775561840
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 20898,
+          "input": 130,
+          "output": 863,
+          "reasoning": 0,
+          "cache": {
+            "read": 19758,
+            "write": 147
+          }
+        },
+        "finish": "tool-calls",
+        "id": "msg_cc1a80ec4001WS81F0KLxwOEn6",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "id": "prt_cc1a81a24001yLBc61ThEXwJ0D",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a80ec4001WS81F0KLxwOEn6"
+        },
+        {
+          "type": "reasoning",
+          "text": "The file is empty. Now I can write to it.",
+          "metadata": {
+            "anthropic": {
+              "signature": "0e82e21f88778ce61c0a54c183e17a8098ef0846f1c42ffb04ffc935e1ac49e5"
+            }
+          },
+          "time": {
+            "start": 1772775545386,
+            "end": 1772775546268
+          },
+          "id": "prt_cc1a81a2a001Z5I6eATzZ5oHK9",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a80ec4001WS81F0KLxwOEn6"
+        },
+        {
+          "type": "tool",
+          "callID": "call_function_ss1mzabt5ygd_1",
+          "tool": "write",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "#!/usr/bin/env python3\n\"\"\"\nTelugu Story Text-to-Speech Generator\n\nThis script reads Telugu text from story files and converts them to MP3 audio\nusing the Sarvam AI Text-to-Speech API with the bulbul:v3 model.\n\"\"\"\n\nimport os\nimport base64\nimport requests\nfrom dotenv import load_dotenv\n\n\ndef load_api_key():\n    \"\"\"\n    Load the Sarvam AI API key from the .env file.\n    \n    Returns:\n        str: The API key for Sarvam AI authentication\n    \"\"\"\n    load_dotenv()\n    api_key = os.getenv(\"SARVAM_API_KEY\")\n    if not api_key:\n        raise ValueError(\"SARVAM_API_KEY not found in .env file\")\n    return api_key\n\n\ndef read_story_file(filename):\n    \"\"\"\n    Read the contents of a story text file.\n    \n    Args:\n        filename (str): Path to the text file containing the story\n        \n    Returns:\n        str: The contents of the file as a string\n    \"\"\"\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        return f.read()\n\n\ndef generate_speech(text, api_key, output_filename):\n    \"\"\"\n    Convert text to speech using Sarvam AI TTS API and save as MP3.\n    \n    Args:\n        text (str): The Telugu text to convert to speech\n        api_key (str): Sarvam AI API key for authentication\n        output_filename (str): Path where the MP3 file will be saved\n    \"\"\"\n    # Sarvam AI TTS API endpoint\n    url = \"https://api.sarvam.ai/text-to-speech\"\n    \n    # Request headers including API key for authentication\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Content-Type\": \"application/json\"\n    }\n    \n    # Request payload with text and model configuration\n    # target_language_code \"te-IN\" is for Telugu (India)\n    # model \"bulbul:v3\" is the latest Sarvam TTS model\n    # format \"mp3\" specifies the output audio format\n    payload = {\n        \"text\": text,\n        \"target_language_code\": \"te-IN\",\n        \"model\": \"bulbul:v3\",\n        \"format\": \"mp3\"\n    }\n    \n    # Send POST request to Sarvam AI TTS API\n    response = requests.post(url, headers=headers, json=payload)\n    \n    # Check if the request was successful\n    response.raise_for_status()\n    \n    # Parse the API response to get the base64-encoded audio\n    result = response.json()\n    audio_base64 = result[\"audios\"][0]\n    \n    # Decode the base64 audio data to bytes\n    audio_bytes = base64.b64decode(audio_base64)\n    \n    # Write the audio bytes to an MP3 file\n    with open(output_filename, \"wb\") as f:\n        f.write(audio_bytes)\n    \n    print(f\"Successfully generated: {output_filename}\")\n\n\ndef main():\n    \"\"\"\n    Main function to convert Telugu stories to speech.\n    \n    Reads story files and generates MP3 audio for each story.\n    \"\"\"\n    # Load API key from .env file\n    api_key = load_api_key()\n    \n    # Define input story files and corresponding output MP3 files\n    stories = [\n        (\"story1.txt\", \"story1.mp3\"),\n        (\"story2.txt\", \"story2.mp3\")\n    ]\n    \n    # Process each story file\n    for input_file, output_file in stories:\n        # Read the Telugu text from the story file\n        text = read_story_file(input_file)\n        \n        # Generate speech and save as MP3\n        generate_speech(text, api_key, output_file)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+              "filePath": "/home/tejasree/telugu_story_tts/tts.py"
+            },
+            "output": "Wrote file successfully.",
+            "title": "tts.py",
+            "metadata": {
+              "diagnostics": {
+                "/home/tejasree/telugu_story_tts/tts.py": []
+              },
+              "filepath": "/home/tejasree/telugu_story_tts/tts.py",
+              "exists": true,
+              "truncated": false
+            },
+            "time": {
+              "start": 1772775560192,
+              "end": 1772775561739
+            }
+          },
+          "id": "prt_cc1a81da1001H7ejMbNYJ8ekgs",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a80ec4001WS81F0KLxwOEn6"
+        },
+        {
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "snapshot": "96b80f648da3a3c2db12eb31432e0f75f9a09563",
+          "cost": 0,
+          "tokens": {
+            "total": 20898,
+            "input": 130,
+            "output": 863,
+            "reasoning": 0,
+            "cache": {
+              "read": 19758,
+              "write": 147
+            }
+          },
+          "id": "prt_cc1a85a10001x6bxc8TfOfQ5oU",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a80ec4001WS81F0KLxwOEn6"
+        },
+        {
+          "type": "patch",
+          "hash": "55b353a8557dfbbfe1474725be43b4b8064edbaa",
+          "files": [
+            "/home/tejasree/telugu_story_tts/tts.py"
+          ],
+          "id": "prt_cc1a85a69001QnyXyGS6CacxBw",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a80ec4001WS81F0KLxwOEn6"
+        }
+      ]
+    },
+    {
+      "info": {
+        "role": "assistant",
+        "time": {
+          "created": 1772775561846,
+          "completed": 1772775569096
+        },
+        "parentID": "msg_cc1a624b1001ZYG71ebWQsqI5v",
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/tejasree/telugu_story_tts",
+          "root": "/home/tejasree/telugu_story_tts"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 21129,
+          "input": 93,
+          "output": 211,
+          "reasoning": 0,
+          "cache": {
+            "read": 19842,
+            "write": 983
+          }
+        },
+        "finish": "stop",
+        "id": "msg_cc1a85a76001QcMLMGnBNSwDAz",
+        "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "snapshot": "96b80f648da3a3c2db12eb31432e0f75f9a09563",
+          "id": "prt_cc1a861e0001ON8S5evaQ9cjkX",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a85a76001QcMLMGnBNSwDAz"
+        },
+        {
+          "type": "reasoning",
+          "text": "The script is created. Let me verify the .env file has the correct variable name. The user asked for API key from .env file. I used SARVAM_API_KEY as the environment variable name. Let me check if the user wanted a different name.",
+          "metadata": {
+            "anthropic": {
+              "signature": "de3b2b79c3269628445f8f16ec170eddf3b89c311c39edddd8cdba01616a98d8"
+            }
+          },
+          "time": {
+            "start": 1772775563745,
+            "end": 1772775565314
+          },
+          "id": "prt_cc1a861e1001FMmOh0fyyhQ7Mr",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a85a76001QcMLMGnBNSwDAz"
+        },
+        {
+          "type": "text",
+          "text": "Created `tts.py` with the following features:\n\n- **Reads** Telugu text from `story1.txt` and `story2.txt`\n- **Uses** Sarvam AI TTS API with `bulbul:v3` model\n- **Generates** MP3 audio files as `story1.mp3` and `story2.mp3`\n- **Uses** `requests` and `python-dotenv` libraries\n- **API key** loaded from `.env` file as `SARVAM_API_KEY`\n\nTo use the script:\n1. Add your Sarvam AI API key to `.env`:\n   ```\n   SARVAM_API_KEY=your_api_key_here\n   ```\n2. Run: `python tts.py`",
+          "time": {
+            "start": 1772775569002,
+            "end": 1772775569002
+          },
+          "id": "prt_cc1a86805001qcOLWiK2HP3STU",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a85a76001QcMLMGnBNSwDAz"
+        },
+        {
+          "type": "step-finish",
+          "reason": "stop",
+          "snapshot": "96b80f648da3a3c2db12eb31432e0f75f9a09563",
+          "cost": 0,
+          "tokens": {
+            "total": 21129,
+            "input": 93,
+            "output": 211,
+            "reasoning": 0,
+            "cache": {
+              "read": 19842,
+              "write": 983
+            }
+          },
+          "id": "prt_cc1a8769d001DEW7xU5fOH5YPc",
+          "sessionID": "ses_33e59db65ffepzmcWpDCz0wxhf",
+          "messageID": "msg_cc1a85a76001QcMLMGnBNSwDAz"
+        }
+      ]
+    }
+  ]
+}

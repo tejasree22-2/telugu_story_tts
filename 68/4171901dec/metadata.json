@@ -1,0 +1,26 @@
+{
+  "cli_version": "0.4.9",
+  "checkpoint_id": "684171901dec",
+  "strategy": "manual-commit",
+  "branch": "master",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "tts.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/68/4171901dec/0/metadata.json",
+      "transcript": "/68/4171901dec/0/full.jsonl",
+      "context": "/68/4171901dec/0/context.md",
+      "content_hash": "/68/4171901dec/0/content_hash.txt",
+      "prompt": "/68/4171901dec/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 7572,
+    "cache_creation_tokens": 22062,
+    "cache_read_tokens": 107479,
+    "output_tokens": 2689,
+    "api_call_count": 8
+  }
+}
