@@ -1,0 +1,30 @@
+{
+  "cli_version": "0.4.9",
+  "checkpoint_id": "d97fe1ad8be3",
+  "session_id": "ses_33e48e4a6ffe39PJZtnJ6556UD",
+  "strategy": "manual-commit",
+  "created_at": "2026-03-06T06:08:54.1071769Z",
+  "branch": "master",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md"
+  ],
+  "agent": "OpenCode",
+  "turn_id": "9862199e4232",
+  "token_usage": {
+    "input_tokens": 9557,
+    "cache_creation_tokens": 22526,
+    "cache_read_tokens": 56065,
+    "output_tokens": 2190,
+    "api_call_count": 5
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-03-06T06:08:53.986542231Z",
+    "agent_lines": 103,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 103,
+    "agent_percentage": 100
+  }
+}
